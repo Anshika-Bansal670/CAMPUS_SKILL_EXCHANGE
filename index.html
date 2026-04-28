@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Skill Exchange - Fully Functional Platform</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo" onclick="showDashboard()">
+            <i class="fas fa-random"></i>
+            <span>SkillMatch</span>
+        </div>
+        <div class="nav-links">
+            <a onclick="showDashboard()" class="active" id="nav-dashboard"><i class="fas fa-home"></i> Dashboard</a>
+            <a onclick="showPartners()" id="nav-partners"><i class="fas fa-users"></i> Partners</a>
+            <a onclick="showAnalytics()" id="nav-analytics"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a onclick="showSessions()" id="nav-sessions"><i class="fas fa-calendar"></i> Sessions</a>
+            <a onclick="showMessages()" id="nav-messages"><i class="fas fa-comments"></i> Messages</a>
+        </div>
+       <div class="user-menu" id="userMenu">
+    <!-- This will be populated by JavaScript -->
+</div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container" id="mainContainer">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-summary">
+                <div class="profile-avatar">A</div>
+                <h3 id="userName">Anshika</h3>
+                <p id="userInfo">Computer Science, Year 3</p>
+                <div class="profile-stats">
+                    <div class="stat" onclick="showSkillStats()">
+                        <div class="stat-value" id="skillCount">4</div>
+                        <div class="stat-label">Skills</div>
+                    </div>
+                    <div class="stat" onclick="showMatchStats()">
+                        <div class="stat-value" id="matchCount">8</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat" onclick="showSessionStats()">
+                        <div class="stat-value" id="sessionCount">4</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a onclick="showDashboard()" class="active" id="menu-dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a onclick="showMySkills()" id="menu-skills"><i class="fas fa-book-open"></i> My Skills</a></li>
+                <li><a onclick="showPartnerMatches()" id="menu-matches"><i class="fas fa-handshake"></i> Partner Matches</a></li>
+                <li><a onclick="showRecommendations()" id="menu-recommendations"><i class="fas fa-star"></i> Recommendations</a></li>
+                <li><a onclick="showLearningHistory()" id="menu-history"><i class="fas fa-history"></i> Learning History</a></li>
+                <li><a onclick="showSettings()" id="menu-settings"><i class="fas fa-cog"></i> Settings</a></li>
+            </ul>
+
+            <button class="btn-primary" onclick="openSkillModal()">
+                <i class="fas fa-plus"></i> Add New Skill
+            </button>
+        </aside>
+
+        <!-- Main Content - Dynamic -->
+        <main class="main-content" id="mainContent">
+            <!-- Content will be dynamically loaded here -->
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <!-- Recommendation Score Card -->
+            <div class="recommendation-card">
+                <h3><i class="fas fa-star"></i> Your Match Score</h3>
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <div style="font-size: 3rem; font-weight: 700; color: #3b82f6;" id="overallScore">85</div>
+                    <div style="color: #64748b;">Overall Match Quality</div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Teaching Skills</span>
+                        <span id="teachingScore">92%</span>
+                    </div>
+                    <div style="height: 6px; background: #e2e8f0; border-radius: 3px;">
+                        <div id="teachingBar" style="width: 92%; height: 100%; background: #10b981; border-radius: 3px;"></div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Learning Goals</span>
+                        <span id="learningScore">78%</span>
+                    </div>
+                    <div style="height: 6px; background: #e2e8f0; border-radius: 3px;">
+                        <div id="learningBar" style="width: 78%; height: 100%; background: #3b82f6; border-radius: 3px;"></div>
+                    </div>
+                </div>
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span>Availability</span>
+                        <span id="availabilityScore">95%</span>
+                    </div>
+                    <div style="height: 6px; background: #e2e8f0; border-radius: 3px;">
+                        <div id="availabilityBar" style="width: 95%; height: 100%; background: #8b5cf6; border-radius: 3px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Skills -->
+            <div class="recommendation-card">
+                <h3><i class="fas fa-fire"></i> Trending Skills</h3>
+                <ul class="trending-skills" id="trendingSkills">
+                    <li onclick="searchSkill('Machine Learning')">
+                        <div class="trend-info">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Machine Learning</span>
+                        </div>
+                        <span class="trend-count">+45%</span>
+                    </li>
+                    <li onclick="searchSkill('React.js')">
+                        <div class="trend-info">
+                            <i class="fas fa-chart-line"></i>
+                            <span>React.js</span>
+                        </div>
+                        <span class="trend-count">+38%</span>
+                    </li>
+                    <li onclick="searchSkill('Data Science')">
+                        <div class="trend-info">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Data Science</span>
+                        </div>
+                        <span class="trend-count">+32%</span>
+                    </li>
+                    <li onclick="searchSkill('Cloud Computing')">
+                        <div class="trend-info">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Cloud Computing</span>
+                        </div>
+                        <span class="trend-count">+28%</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Recommended Partners -->
+            <div class="recommendation-card">
+                <h3><i class="fas fa-users"></i> Recommended Partners</h3>
+                <div id="recommendedPartners">
+                    <div class="recommended-partner" style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; cursor: pointer;" onclick="viewPartner('sarah')">
+                        <div style="width: 40px; height: 40px; background: #8b5cf6; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">SP</div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 0.9rem;">Sarah Parker</h4>
+                            <p style="font-size: 0.8rem; color: #64748b;">UI/UX Design</p>
+                        </div>
+                        <span style="color: #10b981; font-weight: 600;">92%</span>
+                    </div>
+                    <div class="recommended-partner" style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; cursor: pointer;" onclick="viewPartner('tom')">
+                        <div style="width: 40px; height: 40px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">TL</div>
+                        <div style="flex: 1;">
+                            <h4 style="font-size: 0.9rem;">Tom Lee</h4>
+                            <p style="font-size: 0.8rem; color: #64748b;">Backend Dev</p>
+                        </div>
+                        <span style="color: #10b981; font-weight: 600;">88%</span>
+                    </div>
+                </div>
+                <button class="btn-outline" style="width: 100%;" onclick="showAllRecommendations()">View All Recommendations</button>
+            </div>
+
+            <!-- Upcoming Sessions -->
+            <div class="recommendation-card">
+                <h3><i class="fas fa-calendar"></i> Upcoming Sessions</h3>
+                <div id="upcomingSessions">
+                    <div class="session-item" style="margin-bottom: 0.5rem; padding: 0.5rem; background: #f8fafc; border-radius: 8px; cursor: pointer;" onclick="viewSession('react')">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                            <span style="font-weight: 600;">React Workshop</span>
+                            <span style="font-size: 0.8rem; color: #3b82f6;">Today</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: #64748b;">2:00 PM - 4:00 PM</div>
+                    </div>
+                    <div class="session-item" style="padding: 0.5rem; background: #f8fafc; border-radius: 8px; cursor: pointer;" onclick="viewSession('python')">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                            <span style="font-weight: 600;">Python Pair Programming</span>
+                            <span style="font-size: 0.8rem; color: #3b82f6;">Tomorrow</span>
+                        </div>
+                        <div style="font-size: 0.8rem; color: #64748b;">10:00 AM - 11:30 AM</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Add Skill Modal -->
+    <div class="modal" id="skillModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Skill</h2>
+                <span class="close-modal" onclick="closeSkillModal()">&times;</span>
+            </div>
+            <form id="skillForm" onsubmit="addNewSkill(event)">
+                <div class="form-group">
+                    <label>Skill Name</label>
+                    <input type="text" id="skillName" placeholder="e.g., Python, React, Data Science" required>
+                </div>
+                <div class="form-group">
+                    <label>Skill Type</label>
+                    <select id="skillType" required>
+                        <option value="teach">I want to teach this</option>
+                        <option value="learn">I want to learn this</option>
+                        <option value="both">Both teach and learn</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Proficiency Level</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="level" value="beginner" required> Beginner
+                        </label>
+                        <label>
+                            <input type="radio" name="level" value="intermediate"> Intermediate
+                        </label>
+                        <label>
+                            <input type="radio" name="level" value="advanced"> Advanced
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Skill</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div class="modal" id="messageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="messageModalTitle">Send Message</h2>
+                <span class="close-modal" onclick="closeMessageModal()">&times;</span>
+            </div>
+            <form id="messageForm" onsubmit="sendMessage(event)">
+                <div class="form-group">
+                    <label>To</label>
+                    <input type="text" id="messageRecipient" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="messageText" rows="4" placeholder="Type your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Session Modal -->
+    <div class="modal" id="sessionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Schedule Session</h2>
+                <span class="close-modal" onclick="closeSessionModal()">&times;</span>
+            </div>
+            <form id="sessionForm" onsubmit="scheduleSession(event)">
+                <div class="form-group">
+                    <label>Session Title</label>
+                    <input type="text" id="sessionTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>With</label>
+                    <input type="text" id="sessionPartner" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="sessionDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" id="sessionTime" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration (hours)</label>
+                    <input type="number" id="sessionDuration" min="0.5" max="4" step="0.5" required>
+                </div>
+                <button type="submit" class="btn-primary">Schedule Session</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="profile-page" id="profilePage">
+        <div class="profile-close" onclick="closeProfile()">&times;</div>
+        <div class="profile-header">
+            <h1>My Profile</h1>
+        </div>
+        <div style="padding: 2rem 5%;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+                    <h2 style="margin-bottom: 1.5rem;">Personal Information</h2>
+                    <form onsubmit="updateProfile(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" value="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" value="john.doe@university.edu">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input type="text" id="profileDept" value="Computer Science">
+                        </div>
+                        <div class="form-group">
+                            <label>Year</label>
+                            <select id="profileYear"> 
+                                <option value="1">Year 1</option>
+                                <option value="2">Year 2</option>
+                                <option value="3" selected>Year 3</option>
+                                <option value="4">Year 4</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Update Profile</button>
+                    </form>
+                </div>
+                <div style="background: white; border-radius: 20px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
+                    <h2 style="margin-bottom: 1.5rem;">Account Settings</h2>
+                    <div class="form-group">
+                        <label>Change Password</label>
+                        <input type="password" placeholder="New password">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm new password">
+                    </div>
+                    <div class="form-group">
+                        <label>Notification Preferences</label>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" checked> Email notifications
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox" checked> Push notifications
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                <input type="checkbox"> SMS notifications
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas" id="toastIcon"></i>
+        <div>
+            <div id="toastTitle" style="font-weight: 600;"></div>
+            <div id="toastMessage" style="font-size: 0.9rem; color: #64748b;"></div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const token = urlParams.get('token');
+
+    if (token) {
+        localStorage.setItem('token', token);
+
+        window.history.replaceState({}, document.title, window.location.pathname);
+
+        fetch('http://localhost:5002/api/auth/me', {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.user) {
+                localStorage.setItem('currentUser', JSON.stringify(data.user));
+                location.reload();
+            }
+        })
+        .catch(err => console.log(err));
+    }
+
+    const currentUser = localStorage.getItem('currentUser');
+    const userMenu = document.getElementById('userMenu');
+
+    if (currentUser) {
+        const user = JSON.parse(currentUser);
+
+        userMenu.innerHTML = `
+            <div class="notification-badge">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+            </div>
+            <div class="user-avatar">${user.name ? user.name.charAt(0).toUpperCase() : 'U'}</div>
+            <button onclick="handleLogout()">Logout</button>
+        `;
+
+        document.getElementById('userName').textContent = user.name || 'User';
+    } else {
+        userMenu.innerHTML = `
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        `;
+    }
+});
+
+function handleLogout() {
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('token');
+    window.location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>
+</body>
+</html>

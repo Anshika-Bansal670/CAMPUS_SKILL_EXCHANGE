@@ -1,0 +1,47 @@
+[
+  {
+    "id": "USER-b99339ef-f7c1-4b47-b004-58c8bb85d7d9",
+    "name": "Anshika",
+    "email": "anshika@gmail.com",
+    "password": "12345",
+    "role": "seeker",
+    "skills": [],
+    "resumeText": ""
+  },
+  {
+    "id": "USER-63fc25de-60d2-4926-9165-b143053b2597",
+    "name": "Anushka",
+    "email": "anushka@gmail.com",
+    "password": "12345",
+    "role": "seeker",
+    "skills": [],
+    "resumeText": ""
+  },
+  {
+    "id": "USER-b0433ee6-07eb-4a7d-9299-a7c92ca74634",
+    "name": "Arsheet",
+    "email": "arsheet@gmail.com",
+    "password": "12345",
+    "role": "employer",
+    "skills": [],
+    "resumeText": ""
+  },
+  {
+    "id": "USER-54277b71-52fb-4291-8b19-7fd42606e32c",
+    "name": "Anushka Juneja",
+    "email": "anushka.juneja@gmail.com",
+    "password": "12345",
+    "role": "seeker",
+    "skills": [],
+    "resumeText": ""
+  },
+  {
+    "id": "USER-d6aaf345-612e-49e1-9b3c-221b99bd5dac",
+    "name": "Ansh bansal",
+    "email": "aaanshikaaa006@gmail.com",
+    "password": "Just123@#$",
+    "role": "student",
+    "skills": [],
+    "resumeText": ""
+  }
+]

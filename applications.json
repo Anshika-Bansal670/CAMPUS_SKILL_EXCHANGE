@@ -1,0 +1,20 @@
+[
+  {
+    "id": "APP-23c24bfe-7bc5-4fa7-8594-4140ae94a586",
+    "jobId": "JOB-3546f853-151d-453e-b312-7f2647142c11",
+    "userId": "USER-b99339ef-f7c1-4b47-b004-58c8bb85d7d9",
+    "status": "shortlisted"
+  },
+  {
+    "id": "APP-9975f65e-140f-4edd-a938-619589cc3757",
+    "jobId": "JOB-1",
+    "userId": "USER-2",
+    "status": "applied"
+  },
+  {
+    "id": "APP-a1d39433-c2c6-4367-8c6d-77eee7f57f4a",
+    "jobId": "JOB-2",
+    "userId": "USER-4",
+    "status": "applied"
+  }
+]

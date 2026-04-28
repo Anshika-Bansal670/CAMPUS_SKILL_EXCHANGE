@@ -1,0 +1,20 @@
+[
+  {
+    "id": "JOB-3546f853-151d-453e-b312-7f2647142c11",
+    "title": "React Developer",
+    "description": "Looking for someone to teach React basics",
+    "employerId": "USER-b0433ee6-07eb-4a7d-9299-a7c92ca74634"
+  },
+  {
+    "id": "JOB-44e3b884-450e-4f2e-bbd6-436642af0e8e",
+    "title": "Python Tutor",
+    "description": "Need help with Python basics",
+    "employerId": "USER-3"
+  },
+  {
+    "id": "JOB-8c3b88f9-8985-4b2f-8027-2ee78d038477",
+    "title": "SQL Mentor",
+    "description": "Teach SQL queries and joins",
+    "employerId": "USER-3"
+  }
+]
